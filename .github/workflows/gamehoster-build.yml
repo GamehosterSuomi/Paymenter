@@ -57,7 +57,7 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: paymenter-${{ github.ref_name }}
+          name: paymenter-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
           path: |
             ${{ runner.temp }}/paymenter.tar.gz
             ${{ runner.temp }}/checksum.txt
