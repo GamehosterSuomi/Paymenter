@@ -1,0 +1,64 @@
+name: Gamehoster Build
+
+on:
+  push:
+    branches:
+      - development
+      - production
+  pull_request:
+    branches:
+      - production
+      - development
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: "8.3"
+          extensions: mbstring, intl, bcmath, gd, pdo_mysql, zip, redis
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          composer install --no-dev --optimize-autoloader --no-interaction --no-scripts --prefer-dist
+          npm ci
+
+      - name: Build assets
+        run: |
+          npm run build
+          npm run build gamehoster
+
+      - name: Package Paymenter
+        run: |
+          tar \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./.env' \
+            --exclude='./node_modules' \
+            --exclude='./tests' \
+            -czf "$RUNNER_TEMP/paymenter.tar.gz" .
+
+          cd "$RUNNER_TEMP"
+          sha256sum paymenter.tar.gz > checksum.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paymenter-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || github.ref_name }}
+          path: |
+            ${{ runner.temp }}/paymenter.tar.gz
+            ${{ runner.temp }}/checksum.txt
+          retention-days: 14
