@@ -5,6 +5,10 @@ on:
     branches:
       - development
       - production
+  pull_request:
+    branches:
+      - production
+      - development
   workflow_dispatch:
 
 permissions:
@@ -34,7 +38,9 @@ jobs:
           npm ci
 
       - name: Build assets
-        run: npm run build
+        run: |
+          npm run build
+          npm run build gamehoster
 
       - name: Package Paymenter
         run: |
