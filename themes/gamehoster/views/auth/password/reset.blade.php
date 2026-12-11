@@ -1,4 +1,4 @@
-<form method="POST" class="mx-auto flex flex-col gap-2 mt-4 px-6 sm:px-14 pb-10 bg-primary-800 rounded-md xl:max-w-[40%] w-full"
+<form method="POST" class="gh-card mx-auto flex flex-col gap-3 mt-6 px-6 sm:px-14 pb-10 max-w-lg w-full"
     wire:submit="submit" id="reset">
     <div class="flex flex-col items-center my-14">
         <x-logo class="h-10" />

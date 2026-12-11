@@ -1,9 +1,9 @@
 <div>
     <div class="flex flex-col gap-6">
-        <div class="w-full bg-background-secondary p-14 rounded-md border-b border-neutral">
-            <div class="container">
-                <article class="prose dark:prose-invert max-w-full ">
-                    {!! Str::markdown(theme('home_page_text', 'Welcome to Paymenter'), [
+        <div class="gh-hero w-full border-b border-neutral">
+            <div class="container py-12 sm:py-18 lg:py-24">
+                <article class="prose gh-prose max-w-[65ch]">
+                    {!! Str::markdown(theme('home_page_text', '# Gamehoster'), [
                     'allow_unsafe_links' => false,
                     'renderer' => [
                     'soft_break' => "<br>"
@@ -12,19 +12,19 @@
             </div>
         </div>
 
-        <div class="container mt-4 flex flex-col gap-5">
+        <div class="container flex flex-col gap-5 py-4 sm:py-8">
 
             <h2 class="text-xl font-semibold">{{ __('services.services') }}</h2>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5 mb-4">
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($categories as $category)
-                <div class="flex flex-col bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg">
+                <div class="gh-card gh-catalog-card">
                     @if(theme('small_images', false))
                     <div class="flex gap-x-3 items-center">
                         @endif
                         @if ($category->image)
                         <img src="{{ Storage::url($category->image) }}" alt="{{ $category->name }}"
-                            class="aspect-square rounded-md {{ theme('small_images', false) ? 'w-14 h-fit' : 'w-full object-cover object-center' }}">
+                            class="rounded-lg {{ theme('small_images', false) ? 'size-14 shrink-0 object-cover' : 'aspect-video w-full object-cover object-center' }}">
                         @endif
                         <div class="flex justify-between items-center">
                             <h3 class="text-xl font-semibold">{{ $category->name }}</h3>
@@ -33,15 +33,13 @@
                     </div>
                     @endif
                     @if(theme('show_category_description', true))
-                    <article class="prose dark:prose-invert mt-2">
+                    <article class="prose gh-prose prose-sm">
                         {!! $category->description !!}
                     </article>
                     @endif
-                    <a href="{{ route('category.show', ['category' => $category->slug]) }}" wire:navigate class="mt-auto pt-2">
-                        <x-button.primary>
-                            {{ __('common.button.view_all') }}
-                            <x-ri-arrow-right-fill class="size-5" />
-                        </x-button.primary>
+                    <a href="{{ route('category.show', ['category' => $category->slug]) }}" wire:navigate class="gh-action gh-primary mt-auto self-start">
+                        {{ __('common.button.view_all') }}
+                        <x-ri-arrow-right-line class="size-5 rtl:rotate-180" aria-hidden="true" />
                     </a>
                 </div>
                 @endforeach

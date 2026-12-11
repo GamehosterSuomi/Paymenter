@@ -74,7 +74,7 @@
                 </div>
                 <h2 class="text-xl font-semibold">{{ $gatewayName }}</h2>
             </div>
-            <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
+            <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-inverted">
                 {{ $agreements->count() }}
             </span>
         </div>

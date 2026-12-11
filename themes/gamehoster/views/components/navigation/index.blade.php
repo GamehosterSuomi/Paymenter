@@ -1,4 +1,4 @@
-<nav class="w-full px-4 lg:px-8 bg-background-secondary border-b border-neutral md:h-16 flex md:flex-row flex-col justify-between fixed top-0 z-20">
+<nav class="gh-nav w-full px-2 sm:px-4 lg:px-8 bg-background-secondary border-b border-neutral md:h-16 flex md:flex-row flex-col justify-between fixed top-0 z-20">
     <div
         x-data="{ 
             slideOverOpen: false,
@@ -7,17 +7,17 @@
         x-init="$watch('slideOverOpen', value => { document.documentElement.style.overflow = value ? 'hidden' : '' })"
         class="relative z-50 w-full h-auto">
         <div
-            class="flex flex-row items-center justify-between h-16"
+            class="flex items-center justify-between gap-2 h-16"
             :class="hasAside ? 'w-full' : 'container'">
 
-            <div class="flex flex-row items-center">
-                <a href="{{ route('home') }}" class="flex flex-row items-center h-10 gap-2" wire:navigate>
+            <div class="flex min-w-0 items-center">
+                <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-2 h-11" wire:navigate>
                     <x-logo class="h-8" />
                     @if(theme('logo_display', 'logo-and-name') != 'logo-only')
-                    <span class="text-xl font-bold leading-none flex items-center">{{ config('app.name') }}</span>
+                    <span class="truncate text-base sm:text-lg font-bold tracking-tight">{{ config('app.name') }}</span>
                     @endif
                 </a>
-                <div class="md:flex hidden flex-row ml-6">
+                <div class="md:flex hidden flex-row ms-3 xl:ms-6">
                     @foreach (\App\Classes\Navigation::getLinks() as $nav)
                     @if (isset($nav['children']) && count($nav['children']) > 0)
                     <div class="relative">
@@ -56,7 +56,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-row items-center">
+            <div class="flex shrink-0 items-center">
                 <livewire:components.cart />
 
                 <div class="items-center hidden md:flex mr-1">
@@ -103,7 +103,9 @@
                 @endif
                 <button
                     @click="slideOverOpen = !slideOverOpen"
-                    class="relative w-10 h-10 flex lg:hidden items-center justify-center rounded-lg hover:bg-neutral transition"
+                    type="button"
+                    :aria-expanded="slideOverOpen"
+                    class="relative size-11 flex lg:hidden items-center justify-center rounded-lg hover:bg-neutral transition"
                     aria-label="Toggle Menu">
 
                     <span

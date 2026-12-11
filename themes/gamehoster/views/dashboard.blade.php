@@ -1,41 +1,41 @@
-<div class="container mt-14">
+<div class="container gh-page">
     <x-navigation.breadcrumb />
-    <p class="text-base text-base/60 font mt-2 mb-8">
+    <p class="mt-3 max-w-[65ch] text-muted">
         {{ __('dashboard.dashboard_description') }}
     </p>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8 items-start">
+    <div class="mt-6 grid items-start gap-5 lg:grid-cols-2">
 
-        <div class="grid gap-8 items-start">
+        <div class="grid min-w-0 items-start gap-5">
             <!-- Active Services -->
-            <div class="">
-                <div class="flex items-center justify-between mb-6">
+            <section class="gh-card min-w-0 p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-3 mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
+                        <div class="gh-icon rounded-lg p-2">
                             <x-ri-archive-stack-fill class="size-5" />
                         </div>
                         <h2 class="text-xl font-semibold">{{ __('dashboard.active_services') }}</h2>
                     </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
+                    <span class="gh-count">
                         {{ Auth::user()->services()->where('status', 'active')->count() }}
                     </span>
                 </div>
-                <div class="space-y-4">
+                <div class="mb-3 space-y-3">
                     <livewire:services.widget status="active" />
                 </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
+                <x-navigation.link class="gh-section-link justify-center"
                     :href="route('services')">
                     {{ __('dashboard.view_all') }}
                     <x-ri-arrow-right-fill class="size-5" />
                 </x-navigation.link>
-            </div>
+            </section>
 
             <!-- Open Tickets -->
             @if(!config('settings.tickets_disabled', false))
-            <div class="">
-                <div class="flex items-center justify-between mb-6">
+            <section class="gh-card min-w-0 p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-3 mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
+                        <div class="gh-icon rounded-lg p-2">
                             <x-ri-customer-service-fill class="size-5" />
 
                         </div>
@@ -44,45 +44,45 @@
                             <x-ri-add-fill class="size-5 h-5" />
                         </a>
                     </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
+                    <span class="gh-count">
                         {{ Auth::user()->tickets()->where('status', '!=', 'closed')->count() }}
                     </span>
                 </div>
-                <div class="space-y-4">
+                <div class="mb-3 space-y-3">
                     <livewire:tickets.widget />
                 </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
+                <x-navigation.link class="gh-section-link justify-center"
                     :href="route('tickets')">
                     {{ __('dashboard.view_all') }}
                     <x-ri-arrow-right-fill class="size-5 h-5" />
                 </x-navigation.link>
-            </div>
+            </section>
             @endif
         </div>
 
-        <div class="grid gap-8 items-start">
+        <div class="grid min-w-0 items-start gap-5">
             <!-- Unpaid Invoices -->
-            <div class="">
-                <div class="flex items-center justify-between mb-6">
+            <section class="gh-card min-w-0 p-4 sm:p-6">
+                <div class="flex items-center justify-between gap-3 mb-4">
                     <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
+                        <div class="gh-icon rounded-lg p-2">
                             <x-ri-receipt-fill class="size-5" />
                         </div>
                         <h2 class="text-xl font-semibold">{{ __('dashboard.unpaid_invoices') }}</h2>
                     </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
+                    <span class="gh-count">
                         {{ Auth::user()->invoices()->where('status', 'pending')->count() }}
                     </span>
                 </div>
-                <div class="space-y-4">
+                <div class="mb-3 space-y-3">
                     <livewire:invoices.widget :limit="3" />
                 </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
+                <x-navigation.link class="gh-section-link justify-center"
                     :href="route('invoices')">
                     {{ __('dashboard.view_all') }}
                     <x-ri-arrow-right-fill class="size-5 h-5" />
                 </x-navigation.link>
-            </div>
+            </section>
             {!! hook('pages.dashboard') !!}
         </div>
     </div>

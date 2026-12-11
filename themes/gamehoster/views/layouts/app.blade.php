@@ -36,7 +36,7 @@
     {!! hook('head') !!}
 </head>
 
-<body class="w-full bg-background text-base min-h-screen flex flex-col antialiased"
+<body class="w-full bg-background text-base min-h-dvh flex flex-col antialiased"
     x-cloak
     x-data="{
         theme: $persist('system').as('theme_mode'),
@@ -58,7 +58,7 @@
         @if (isset($sidebar) && $sidebar)
         <x-navigation.sidebar title="$title" />
         @endif
-        <div class="{{ (isset($sidebar) && $sidebar) ? 'md:ml-64 rtl:ml-0 rtl:md:mr-64' : '' }} flex flex-col flex-grow overflow-auto">
+        <div class="{{ (isset($sidebar) && $sidebar) ? 'md:ml-64 rtl:ml-0 rtl:md:mr-64' : '' }} flex min-w-0 flex-col flex-grow overflow-auto">
             <main class="mt-16 grow">
                 {{ $slot }}
             </main>

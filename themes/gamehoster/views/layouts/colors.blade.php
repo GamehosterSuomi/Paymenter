@@ -1,44 +1,62 @@
+@php
+    $themeDefinition = require base_path('themes/gamehoster/theme.php');
+    $palette = ['light' => [], 'dark' => []];
+
+    // Keep the HSL channels expected by Paymenter and extension styles.
+    $channels = static function ($value): ?string {
+        $number = '[+-]?(?:\d+(?:\.\d+)?|\.\d+)';
+
+        if (is_string($value) && preg_match('/^\s*(?:hsl\()?\s*(' . $number . ')[,\s]+(' . $number . '%)[,\s]+(' . $number . '%)\s*\)?\s*$/iD', $value, $match)) {
+            return implode(' ', array_slice($match, 1));
+        }
+
+        return null;
+    };
+
+    foreach ($themeDefinition['settings'] as $setting) {
+        if ($setting['type'] !== 'color') {
+            continue;
+        }
+
+        $key = $setting['name'];
+        $default = $setting['default'];
+        $value = theme($key, $default);
+        $color = $channels($value);
+
+        if ($color === null && is_string($value)) {
+            try {
+                $hsl = \Spatie\Color\ColorFactory::fromString(trim($value))->toHsl();
+                $color = sprintf('%.6F %.6F%% %.6F%%', $hsl->hue(), $hsl->saturation(), $hsl->lightness());
+            } catch (\Exception) {
+                $color = null;
+            }
+        }
+
+        $dark = str_starts_with($key, 'dark-');
+        $palette[$dark ? 'dark' : 'light'][$dark ? substr($key, 5) : $key] = $color ?? $channels($default);
+    }
+@endphp
+
 <style>
     :root {
-        /* Branding Colors (Light) */
-        --color-primary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('primary', '229 100% 64%'))) }};
-        --color-secondary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('secondary', '237 33% 60%'))) }};
-
-        /* Neutral Colors - Borders, Accents... (Light) */
-        --color-neutral: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('neutral', '220 25% 85%'))) }};
-
-        /* Text Colors (Light) */
-        --color-base: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('base', '0 0% 0%'))) }};
-        --color-muted: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('muted', '0 0% 40%'))) }};
-        --color-inverted: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('inverted', '100 100% 100%'))) }};
-
-        /* State Colors */
-        --color-success: 142 71% 45%;
-        --color-error: 0 75% 60%;
-        --color-warning: 25 95% 53%;
-        --color-inactive: 0 0% 63%;
-        --color-info: 210 100% 60%;
-
-        /* Background Colors (Light) */
-        --color-background: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('background', '100 100% 100%'))) }};
-        --color-background-secondary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('background-secondary', '0 0% 97%'))) }};
+        @foreach ($palette['light'] as $token => $value)
+        --color-{{ $token }}: {{ $value }};
+        @endforeach
+        --color-success: 152 58% 27%;
+        --color-error: 355 68% 39%;
+        --color-warning: 32 91% 29%;
+        --color-info: 216 64% 38%;
+        --color-inactive: 222 15% 39%;
     }
 
     .dark {
-        /* Branding Colors (Dark) */
-        --color-primary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-primary', '229 100% 64%'))) }};
-        --color-secondary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-secondary', '237 33% 60%'))) }};
-
-        /* Neutral Colors - Borders, Accents... (Dark) */
-        --color-neutral: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-neutral', '0 0% 17%'))) }};
-
-        /* Text Colors (Dark) */
-        --color-base: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-base', '100 100% 100%'))) }};
-        --color-muted: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-muted', '220 0% 53%'))) }};
-        --color-inverted: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-inverted', '220 14% 60%'))) }};
-
-        /* Background Colors (Dark) */
-        --color-background: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-background', '240 18% 9%'))) }};
-        --color-background-secondary: {{ str_replace(',', '', preg_replace('/^hsl\((.+)\)$/', '$1', theme('dark-background-secondary', '240 13% 11%'))) }};
+        @foreach ($palette['dark'] as $token => $value)
+        --color-{{ $token }}: {{ $value }};
+        @endforeach
+        --color-success: 151 52% 69%;
+        --color-error: 355 88% 78%;
+        --color-warning: 39 85% 72%;
+        --color-info: 212 85% 77%;
+        --color-inactive: 221 18% 68%;
     }
 </style>

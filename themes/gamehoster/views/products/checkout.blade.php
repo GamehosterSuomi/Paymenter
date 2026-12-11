@@ -1,12 +1,12 @@
-<div class="container mt-14 flex flex-col md:grid md:grid-cols-4 gap-6">
-    <div class="flex flex-col gap-4 w-full col-span-3">
+<div class="container gh-page gh-checkout">
+    <div class="gh-card flex min-w-0 flex-col gap-5 p-4 sm:p-6">
         <h1 class="text-3xl font-bold">{{ $product->name }}</h1>
-        <div class="flex flex-row w-full gap-4">
+        <div class="flex flex-col gap-4 sm:flex-row">
             @if ($product->image)
-                <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="max-w-40">
+                <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="w-full max-w-36 self-start rounded-lg object-cover sm:shrink-0">
             @endif
-            <div class="max-h-28 overflow-y-auto w-full">
-                <article class="prose dark:prose-invert prose-sm">
+            <div class="min-w-0">
+                <article class="prose gh-prose prose-sm">
                     {!! $product->description !!}
                 </article>
             </div>
@@ -76,23 +76,23 @@
             </x-form.configoption>
         @endforeach
     </div>
-    <div class="flex flex-col gap-2 w-full col-span-1 bg-background-secondary p-3 rounded-md h-fit">
-        <h2 class="text-2xl font-semibold  mb-2">
+    <div class="gh-card gh-summary">
+        <h2 class="text-xl font-semibold">
             {{ __('product.order_summary') }}
         </h2>
         @if ($total->total_tax > 0)
-            <div class="font-semibold flex justify-between">
+            <div class="gh-total-row font-semibold">
                 <h4>{{ __('invoices.subtotal') }}:</h4> {{ $total->format($total->subtotal) }}
             </div>
-            <div class="font-semibold flex justify-between">
+            <div class="gh-total-row font-semibold">
                 <h4>{{ \App\Classes\Settings::tax()->name }} ({{ \App\Classes\Settings::tax()->rate }}%):</h4> {{ $total->formatted->total_tax }}
             </div>
         @endif
-        <div class="text-lg font-semibold flex justify-between">
+        <div class="text-lg gh-total-row font-semibold">
             <h4>{{ __('product.total_today') }}:</h4> {{ $total }}
         </div>
         @if ($total->setup_fee > 0 && $plan->type == 'recurring')
-            <div class="text- font-semibold flex justify-between ">
+            <div class="text-sm gh-total-row font-semibold ">
                 <h4>{{ __('product.then_after_x', ['time' => $plan->billing_period . ' ' . trans_choice(__('services.billing_cycles.' . $plan->billing_unit), $plan->billing_period)]) }}:
                 </h4> {{ $total->format($total->price) }}
             </div>

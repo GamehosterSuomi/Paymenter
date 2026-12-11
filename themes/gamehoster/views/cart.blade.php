@@ -1,15 +1,15 @@
-<div class="container mt-14">
-    <div class="flex flex-col md:grid md:grid-cols-4 gap-8">
-        <div class="flex flex-col col-span-3 gap-4">
+<div class="container gh-page">
+    <div class="gh-checkout">
+        <div class="flex min-w-0 flex-col gap-4">
             @if (Cart::items()->count() === 0)
-            <h1 class="text-2xl font-semibold">
+            <h1 class="text-xl font-semibold">
                 {{ __('product.empty_cart') }}
             </h1>
             @endif
             @foreach (Cart::items() as $item)
-            <div class="flex flex-row justify-between w-full bg-background-secondary p-3 rounded-md border border-neutral">
-                <div class="flex flex-col gap-1">
-                    <h2 class="text-2xl font-semibold">
+            <div class="gh-card flex min-w-0 flex-col justify-between gap-4 p-4 sm:flex-row sm:p-5">
+                <div class="flex min-w-0 flex-col gap-1">
+                    <h2 class="text-xl font-semibold">
                         {{ $item->product->name }}
                     </h2>
                     <p class="text-sm">
@@ -18,15 +18,15 @@
                         @endforeach
                     </p>
                 </div>
-                <div class="flex flex-col justify-between items-end gap-4">
+                <div class="flex min-w-0 flex-col justify-between gap-3 sm:items-end">
                     <h3 class="text-xl font-semibold p-1">
                         {{ $item->price->format($item->price->total * $item->quantity) }} @if ($item->quantity > 1)
                         ({{ __('product.each', ['price' => $item->price]) }})
                         @endif
                     </h3>
-                    <div class="flex flex-row gap-2">
+                    <div class="flex flex-wrap gap-2">
                         @if ($item->product->allow_quantity == 'combined')
-                        <div class="flex flex-row gap-1 items-center mr-4">
+                        <div class="flex items-center gap-1">
                             <x-button.secondary
                                 wire:click="updateQuantity({{ $item->id }}, {{ $item->quantity - 1 }})"
                                 class="h-full !w-fit">
@@ -61,11 +61,11 @@
         </div>
         <div class="flex flex-col gap-4">
             @if (Cart::items()->count() > 0)
-            <div class="flex flex-col gap-2 w-full col-span-1 bg-background-secondary p-3 rounded-md border border-neutral">
-                <h2 class="text-2xl font-semibold mb-3">
+            <div class="gh-card gh-summary">
+                <h2 class="text-xl font-semibold mb-3">
                     {{ __('product.order_summary') }}
                 </h2>
-                <div class="font-semibold flex items-end gap-2">
+                <div class="flex flex-wrap items-end gap-2 font-semibold">
                     @if(!$coupon)
                     <x-form.input wire:model="coupon" name="coupon" :label="__('product.coupon')" />
                     <x-button.primary wire:click="applyCoupon" class="h-fit !w-fit mb-0.5" wire:loading.attr="disabled">
@@ -83,15 +83,15 @@
                     </div>
                     @endif
                 </div>
-                <div class="font-semibold flex justify-between">
+                <div class="gh-total-row font-semibold">
                     <h4>{{ __('invoices.subtotal') }}:</h4> {{ $total->format($total->subtotal) }}
                 </div>
                 @if ($total->tax > 0)
-                <div class="font-semibold flex justify-between">
+                <div class="gh-total-row font-semibold">
                     <h4>{{ \App\Classes\Settings::tax()->name }} ({{ \App\Classes\Settings::tax()->rate }}%):</h4> {{ $total->format($total->tax) }}
                 </div>
                 @endif
-                <div class="text-lg font-semibold flex justify-between mt-1">
+                <div class="text-lg gh-total-row font-semibold mt-1">
                     <h4>{{ __('invoices.total') }}:</h4> {{ $total->format($total->total) }}
                 </div>
 
