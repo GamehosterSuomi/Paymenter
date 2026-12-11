@@ -4,13 +4,23 @@
 
     // Keep the HSL channels expected by Paymenter and extension styles.
     $channels = static function ($value): ?string {
+        if (!is_string($value)) {
+            return null;
+        }
+
         $number = '[+-]?(?:\d+(?:\.\d+)?|\.\d+)';
 
-        if (is_string($value) && preg_match('/^\s*(?:hsl\()?\s*(' . $number . ')[,\s]+(' . $number . '%)[,\s]+(' . $number . '%)\s*\)?\s*$/iD', $value, $match)) {
+        if (preg_match('/^\s*(?:hsl\()?\s*(' . $number . ')[,\s]+(' . $number . '%)[,\s]+(' . $number . '%)\s*\)?\s*$/iD', $value, $match)) {
             return implode(' ', array_slice($match, 1));
         }
 
-        return null;
+        try {
+            $hsl = \Spatie\Color\Factory::fromString(trim($value))->toHsl();
+
+            return sprintf('%.6F %.6F%% %.6F%%', $hsl->hue(), $hsl->saturation(), $hsl->lightness());
+        } catch (\Spatie\Color\Exceptions\InvalidColorValue) {
+            return null;
+        }
     };
 
     foreach ($themeDefinition['settings'] as $setting) {
@@ -20,20 +30,8 @@
 
         $key = $setting['name'];
         $default = $setting['default'];
-        $value = theme($key, $default);
-        $color = $channels($value);
-
-        if ($color === null && is_string($value)) {
-            try {
-                $hsl = \Spatie\Color\ColorFactory::fromString(trim($value))->toHsl();
-                $color = sprintf('%.6F %.6F%% %.6F%%', $hsl->hue(), $hsl->saturation(), $hsl->lightness());
-            } catch (\Exception) {
-                $color = null;
-            }
-        }
-
         $dark = str_starts_with($key, 'dark-');
-        $palette[$dark ? 'dark' : 'light'][$dark ? substr($key, 5) : $key] = $color ?? $channels($default);
+        $palette[$dark ? 'dark' : 'light'][$dark ? substr($key, 5) : $key] = $channels(theme($key, $default)) ?? $channels($default);
     }
 @endphp
 

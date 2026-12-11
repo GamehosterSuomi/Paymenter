@@ -41,7 +41,7 @@ A stock v1.6.1 checkout ignores custom themes in Git by default. Use `git add -f
 
 ## Existing theme settings
 
-Paymenter keeps saved values for the `gamehoster` theme, including homepage text and color overrides. The new palette applies when a setting has no saved value. To use the full palette on an existing installation, choose **Reset Colors** in admin and save the settings, or update individual fields. These are the defaults shown as hex values.
+Paymenter keeps saved values for the `gamehoster` theme, including homepage text and color overrides. The admin color fields now use hex. To apply the full palette, choose **Reset Colors** and save. If Reset Colors itself reports a validation error, replace the flagged values with hex and save. The table gives the theme defaults. To retain a custom color when editing it, enter its hex equivalent.
 
 | Setting | Light | Dark |
 | --- | --- | --- |
